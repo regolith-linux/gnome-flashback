@@ -46,9 +46,7 @@ update_size_and_position (GfCandidatePopup *popup)
   GdkRectangle *cursor;
   GdkDisplay *display;
   GdkMonitor *monitor;
-  GdkRectangle rect;
-  gint width;
-  gint height;
+  GdkRectangle workarea;
   gint x;
   gint y;
 
@@ -63,17 +61,24 @@ update_size_and_position (GfCandidatePopup *popup)
   display = gdk_display_get_default ();
   monitor = gdk_display_get_monitor_at_point (display, cursor->x, cursor->y);
 
-  gdk_monitor_get_geometry (monitor, &rect);
-  gtk_window_get_size (window, &width, &height);
+  gdk_monitor_get_workarea (monitor, &workarea);
 
-  x = cursor->x;
-  if (x + width > rect.width)
-    x = x - ((x + width) - rect.width);
+  /* The window gets its new size later, so use the size it was just
+   * given. Place it below the cursor, or above it if it fits there
+   * and not below.
+   */
+  y = cursor->y + cursor->height;
+  if (y + size.height > workarea.y + workarea.height &&
+      cursor->y - size.height >= workarea.y)
+    y = cursor->y - size.height;
 
-  if (cursor->y + height + cursor->height > rect.height)
-    y = cursor->y - height;
-  else
-    y = cursor->y + cursor->height;
+  /* Keep it inside the monitor that has the cursor, even if the cursor
+   * is so tall that it fits neither below nor above it.
+   */
+  x = MIN (cursor->x, workarea.x + workarea.width - size.width);
+  x = MAX (x, workarea.x);
+  y = MIN (y, workarea.y + workarea.height - size.height);
+  y = MAX (y, workarea.y);
 
   gtk_window_move (window, x, y);
 }
