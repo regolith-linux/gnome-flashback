@@ -12,7 +12,7 @@
 Name:           gnome-flashback
 # Upstream master snapshot (3.58.0 + 23 commits) with Regolith's open upstream MRs merged in
 Version:        3.58.0^%{snapdate}git%{snapcommit}
-Release:        1.regolith1%{?dist}
+Release:        1.regolith2%{?dist}
 Summary:        GNOME Flashback session
 
 License:        GPL-3.0-or-later
@@ -169,6 +169,10 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 
 
 %changelog
+* Mon Dec 07 2026 Regolith Linux <regolith.linux@gmail.com> - 3.58.0^20261130git10aadf7-1.regolith2
+- PAM: load pam_gnome_keyring.so only if it is installed ("-auth"), as gdm's
+  PAM files do; Fedora 45 ships oo7 and no longer has the module
+
 * Sun Dec 06 2026 Regolith Linux <regolith.linux@gmail.com> - 3.58.0^20261130git10aadf7-1.regolith1
 - Regolith fork: upstream master 10aadf7 (2026-11-30; has !79, !80, !83) with
   the open upstream MRs !74 !75 !76 !77 !78 !81 !82 !84 !85 !86 !87 !88 merged

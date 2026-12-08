@@ -2,6 +2,6 @@
 
 session    include	system-auth
 auth       include	system-auth
-auth       optional     pam_gnome_keyring.so
+-auth      optional     pam_gnome_keyring.so
 account    include	system-auth
 password   include	system-auth
