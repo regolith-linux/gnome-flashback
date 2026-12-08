@@ -30,6 +30,7 @@ It builds against the GNOME stacks of Fedora 44, Fedora 45 and Ubuntu 26.04.
 | [!86](https://gitlab.gnome.org/GNOME/gnome-flashback/-/merge_requests/86) | keybindings: retry grabs that another client was holding |
 | [!87](https://gitlab.gnome.org/GNOME/gnome-flashback/-/merge_requests/87) | monitor-config-manager: don't crash when a configured monitor is missing |
 | [!88](https://gitlab.gnome.org/GNOME/gnome-flashback/-/merge_requests/88) | gpu-xrandr: probe the outputs on the first read |
+| (not opened yet; branch `input-sources-mru-without-ibus`) | input-sources: save the MRU list when IBus isn't running |
 
 All of them merge without conflicts. !84 and !87 change the same spot: the
 result keeps !84's behaviour, and !87's NULL check runs first as a guard that

@@ -753,6 +753,37 @@ engine_set_cb (GfIBusManager *manager,
                               GDK_CURRENT_TIME);
 }
 
+static gboolean
+has_ibus_sources (GfInputSourceManager *manager)
+{
+  GVariant *sources;
+  gsize size;
+  gsize i;
+  gboolean found;
+
+  sources = gf_input_source_settings_get_sources (manager->settings);
+  size = g_variant_n_children (sources);
+  found = FALSE;
+
+  for (i = 0; i < size; i++)
+    {
+      const gchar *type;
+      const gchar *id;
+
+      g_variant_get_child (sources, i, "(&s&s)", &type, &id);
+
+      if (g_strcmp0 (type, INPUT_SOURCE_TYPE_IBUS) == 0)
+        {
+          found = TRUE;
+          break;
+        }
+    }
+
+  g_variant_unref (sources);
+
+  return found;
+}
+
 static void
 save_mru_list (GfInputSourceManager *manager)
 {
@@ -760,10 +791,12 @@ save_mru_list (GfInputSourceManager *manager)
   GList *l;
   GVariant *variant;
 
-  /* If IBus is not ready we don't have a full picture of all the available
-   * sources, so don't update the setting.
+  /* If IBus is not ready and some sources are IBus engines, we don't have a
+   * full picture of all the available sources, so don't update the setting.
+   * XKB sources don't need IBus: without IBus sources the list is complete
+   * even when no IBus daemon is running.
    */
-  if (!manager->ibus_ready)
+  if (!manager->ibus_ready && has_ibus_sources (manager))
     return;
 
   /*If IBus is temporarily disabled, don't update the setting. */
