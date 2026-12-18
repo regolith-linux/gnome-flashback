@@ -2102,6 +2102,13 @@ gf_bg_create_surface (GfBG      *self,
 
   if (root)
     {
+      /* Compositors draw the root pixmap at its own size: picom 13 no longer
+       * stretches it over the screen, so a 1x1 solid color pixmap leaves the
+       * rest of the screen black. The root pixmap covers the whole screen.
+       */
+      pm_width = width;
+      pm_height = height;
+
       surface = create_persistent_surface (gdk_window_get_display (window),
                                            scale * pm_width,
                                            scale * pm_height);
