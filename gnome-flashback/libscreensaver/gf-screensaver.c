@@ -528,3 +528,9 @@ gf_screensaver_set_shell (GfScreensaver  *self,
 {
   gf_manager_set_shell (self->manager, shell);
 }
+
+gboolean
+gf_screensaver_get_active (GfScreensaver *self)
+{
+  return gf_manager_get_active (self->manager);
+}

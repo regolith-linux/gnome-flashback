@@ -130,6 +130,15 @@ PKG_CHECK_MODULES([A11Y_KEYBOARD], [
   x11
 ])
 
+PKG_CHECK_MODULES([A11Y_MOUSE], [
+  gio-2.0 >= $GLIB_REQUIRED
+  gtk+-3.0 >= $GTK_REQUIRED
+  gsettings-desktop-schemas >= $GSETTINGS_DESKTOP_SCHEMAS_REQUIRED
+  x11
+  xi >= 1.6.0
+  xtst
+])
+
 PKG_CHECK_MODULES([AUDIO_DEVICE_SELECTION], [
   gio-unix-2.0 >= $GLIB_REQUIRED
   gtk+-3.0 >= $GTK_REQUIRED
@@ -431,6 +440,7 @@ AC_CONFIG_FILES([
 
   gnome-flashback/Makefile
   gnome-flashback/liba11y-keyboard/Makefile
+  gnome-flashback/liba11y-mouse/Makefile
   gnome-flashback/libaudio-device-selection/Makefile
   gnome-flashback/libautomount-manager/Makefile
   gnome-flashback/libcommon/Makefile
