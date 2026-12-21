@@ -33,6 +33,7 @@ Build-Depends: autoconf-archive,
                libxi-dev,
                libxkbfile-dev,
                libxrandr-dev,
+               libxtst-dev,
                libxxf86vm-dev,
                xkb-data
 Standards-Version: 4.7.3
