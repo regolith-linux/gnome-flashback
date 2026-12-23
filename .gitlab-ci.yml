@@ -45,6 +45,7 @@ variables:
                   libxi-dev
                   libxkbfile-dev
                   libxrandr-dev
+                  libxtst-dev
                   libxxf86vm-dev
                   xkb-data
 

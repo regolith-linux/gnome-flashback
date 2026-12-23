@@ -2,6 +2,7 @@ NULL =
 
 SUBDIRS = \
 	liba11y-keyboard \
+	liba11y-mouse \
 	libaudio-device-selection \
 	libautomount-manager \
 	libcommon \
@@ -62,6 +63,7 @@ gnome_flashback_LDADD = \
 	$(top_builddir)/backends/libbackends.la \
 	$(top_builddir)/dbus/libdbus.la \
 	$(top_builddir)/gnome-flashback/liba11y-keyboard/liba11y-keyboard.la \
+	$(top_builddir)/gnome-flashback/liba11y-mouse/liba11y-mouse.la \
 	$(top_builddir)/gnome-flashback/libaudio-device-selection/libaudio-device-selection.la \
 	$(top_builddir)/gnome-flashback/libautomount-manager/libautomount-manager.la \
 	$(top_builddir)/gnome-flashback/libdesktop/libdesktop.la \

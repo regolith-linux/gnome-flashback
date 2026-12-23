@@ -38,6 +38,8 @@ void           gf_screensaver_set_input_sources   (GfScreensaver    *self,
 void           gf_screensaver_set_shell           (GfScreensaver    *self,
                                                    FlashbackShell   *shell);
 
+gboolean       gf_screensaver_get_active          (GfScreensaver    *self);
+
 G_END_DECLS
 
 #endif

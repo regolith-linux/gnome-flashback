@@ -5,6 +5,12 @@
       <summary>a11y-keyboard</summary>
     </key>
 
+    <key name="a11y-mouse" type="b">
+      <default>true</default>
+      <summary>a11y-mouse</summary>
+      <description>If set to true, then GNOME Flashback application will provide the simulated secondary click, hover click and Locate Pointer features configured in the accessibility settings.</description>
+    </key>
+
     <key name="audio-device-selection" type="b">
       <default>true</default>
       <summary>Audio device selection</summary>

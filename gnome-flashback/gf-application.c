@@ -26,6 +26,7 @@
 #include "gf-wm.h"
 #include "backends/gf-backend.h"
 #include "liba11y-keyboard/gf-a11y-keyboard.h"
+#include "liba11y-mouse/gf-a11y-mouse.h"
 #include "libaudio-device-selection/gf-audio-device-selection.h"
 #include "libautomount-manager/gsd-automount-manager.h"
 #include "libdesktop/gf-desktop.h"
@@ -60,6 +61,7 @@ struct _GfApplication
   GsdAutomountManager     *automount;
   FlashbackShell          *shell;
   GfA11yKeyboard          *a11y_keyboard;
+  GfA11yMouse             *a11y_mouse;
   GfAudioDeviceSelection  *audio_device_selection;
   GfDesktop               *desktop;
   GfEndSessionDialog      *dialog;
@@ -220,6 +222,19 @@ color_scheme_changed (GSettings     *settings,
   update_theme (application);
 }
 
+static gboolean
+screen_locked_cb (gpointer user_data)
+{
+  GfApplication *application;
+
+  application = GF_APPLICATION (user_data);
+
+  if (application->screensaver == NULL)
+    return FALSE;
+
+  return gf_screensaver_get_active (application->screensaver);
+}
+
 static void
 settings_changed (GSettings   *settings,
                   const gchar *key,
@@ -248,6 +263,7 @@ settings_changed (GSettings   *settings,
   SETTING_CHANGED (automount, "automount-manager", gsd_automount_manager_new)
   SETTING_CHANGED (shell, "shell", flashback_shell_new)
   SETTING_CHANGED (a11y_keyboard, "a11y-keyboard", gf_a11y_keyboard_new)
+  SETTING_CHANGED (a11y_mouse, "a11y-mouse", gf_a11y_mouse_new)
   SETTING_CHANGED (audio_device_selection, "audio-device-selection", gf_audio_device_selection_new)
   SETTING_CHANGED (desktop, "desktop", gf_desktop_new)
   SETTING_CHANGED (dialog, "end-session-dialog", gf_end_session_dialog_new)
@@ -261,6 +277,11 @@ settings_changed (GSettings   *settings,
   SETTING_CHANGED (status_notifier_watcher, "status-notifier-watcher", gf_status_notifier_watcher_new)
 
 #undef SETTING_CHANGED
+
+  if (application->a11y_mouse)
+    gf_a11y_mouse_set_locked_func (application->a11y_mouse,
+                                   screen_locked_cb,
+                                   application);
 
   if (application->desktop)
     gf_desktop_set_monitor_manager (application->desktop, monitor_manager);
@@ -305,6 +326,7 @@ gf_application_dispose (GObject *object)
   g_clear_object (&application->automount);
   g_clear_object (&application->shell);
   g_clear_object (&application->a11y_keyboard);
+  g_clear_object (&application->a11y_mouse);
   g_clear_object (&application->audio_device_selection);
   g_clear_object (&application->desktop);
   g_clear_object (&application->dialog);

@@ -33,6 +33,7 @@ It builds against the GNOME stacks of Fedora 44, Fedora 45 and Ubuntu 26.04.
 | (not opened yet; branch `input-sources-mru-without-ibus`) | input-sources: save the MRU list when IBus isn't running |
 | (not opened yet; commit e451732) | input-sources: keep the candidate popup on the monitor |
 | (not opened yet; commit e402c66) | root-background: make a solid color root pixmap cover the screen |
+| (not opened yet; branch `click-assist-locate-pointer`) | a11y-mouse: add click assist (simulated secondary click, hover click) and Locate Pointer |
 
 All of them merge without conflicts. !84 and !87 change the same spot: the
 result keeps !84's behaviour, and !87's NULL check runs first as a guard that
