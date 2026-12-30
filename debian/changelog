@@ -1,3 +1,28 @@
+gnome-flashback (3.58.0+git20261130.10aadf7+regolith2) resolute; urgency=medium
+
+  [ Carlos Fernandez ]
+  * fedora: add spec and .copr/Makefile
+  * README: add a section about the Regolith fork
+  * input-sources: keep the candidate popup on the monitor
+  * README: list the candidate popup position change
+
+  [ Carlos Fernandez Sanz ]
+  * input-sources: save the MRU list when IBus isn't running
+  * README: list the input-sources MRU change
+  * fedora: don't fail to load pam_gnome_keyring.so on Fedora 45
+
+  [ Joseph Moon ]
+  * root-background: make a solid color root pixmap cover the screen
+  * README: list the solid color root pixmap change
+
+  [ rego-port-bot ]
+  * fedora: build with Packit (PR checks, unstable on push, testing on release)
+  * a11y-mouse: add click assist and Locate Pointer
+  * debian, fedora: build-depend on libXtst
+  * README: list the click assist and Locate Pointer change
+
+ -- Regolith Linux <regolith.linux@gmail.com>  Wed, 30 Dec 2026 08:40:17 -0800
+
 gnome-flashback (3.58.0+git20261130.10aadf7+regolith1) resolute; urgency=medium
 
   * Regolith fork of gnome-flashback: upstream master as of 2026-11-30
